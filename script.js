@@ -371,7 +371,11 @@
       dots.forEach(function (dot, i) {
         var active = i === index;
         dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", active ? "true" : "false");
+        if (active) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
       });
     }
 
@@ -743,9 +747,8 @@
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "testimonial-dot";
-        dot.setAttribute("role", "tab");
         dot.setAttribute("aria-label", "Go to testimonial page " + (i + 1));
-        dot.setAttribute("aria-selected", i === 0 ? "true" : "false");
+        if (i === 0) dot.setAttribute("aria-current", "true");
         dot.setAttribute("data-testimonial-dot", String(i));
         dotsWrap.appendChild(dot);
       }
@@ -757,7 +760,11 @@
       $$(".testimonial-dot", dotsWrap).forEach(function (dot, i) {
         var active = i === page;
         dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", active ? "true" : "false");
+        if (active) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
       });
     }
 

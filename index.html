@@ -296,10 +296,10 @@
           <svg class="icon"><use href="#i-arrow-right"></use></svg>
         </button>
 
-        <div class="hero-dots" data-hero-dots role="tablist" aria-label="Choose slide">
-          <button class="hero-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Slide 1" data-hero-dot="0"></button>
-          <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 2" data-hero-dot="1"></button>
-          <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3" data-hero-dot="2"></button>
+        <div class="hero-dots" data-hero-dots role="group" aria-label="Choose slide">
+          <button class="hero-dot is-active" type="button" aria-current="true" aria-label="Go to slide 1" data-hero-dot="0"></button>
+          <button class="hero-dot" type="button" aria-label="Go to slide 2" data-hero-dot="1"></button>
+          <button class="hero-dot" type="button" aria-label="Go to slide 3" data-hero-dot="2"></button>
         </div>
       </div>
     </section>
@@ -537,7 +537,7 @@
         </header>
 
         <div class="testimonial-wrap reveal">
-          <div class="testimonial-viewport" data-testimonial-viewport tabindex="0" aria-label="Customer testimonials. Use the arrow keys to browse.">
+          <div class="testimonial-viewport" data-testimonial-viewport tabindex="0" role="group" aria-label="Customer testimonials. Use the arrow keys to browse.">
             <div class="testimonial-track" data-testimonial-track>
               <article class="testimonial-card">
                 <div class="testimonial-card__head"><span class="sample-pill">Sample review</span><span class="quote-mark" aria-hidden="true">&ldquo;</span></div>
@@ -599,7 +599,7 @@
             <button class="slider-arrow slider-arrow--plain" type="button" data-testimonial-prev aria-label="Previous testimonials">
               <svg class="icon"><use href="#i-arrow-left"></use></svg>
             </button>
-            <div class="testimonial-dots" data-testimonial-dots role="tablist" aria-label="Testimonial pages"></div>
+            <div class="testimonial-dots" data-testimonial-dots role="group" aria-label="Testimonial pages"></div>
             <button class="slider-arrow slider-arrow--plain" type="button" data-testimonial-next aria-label="Next testimonials">
               <svg class="icon"><use href="#i-arrow-right"></use></svg>
             </button>
@@ -784,13 +784,13 @@
           </ul>
         </nav>
 
-        <div class="footer-col" aria-labelledby="footerAddress">
+        <div class="footer-col" role="group" aria-labelledby="footerAddress">
           <h3 id="footerAddress">Our Address</h3>
           <address class="footer-address">QPCH+4V6, Hargaon,<br>Uttar Pradesh 261121,<br>India</address>
           <a class="footer-inline-link" href="https://maps.app.goo.gl/k4rXF4Hz2zKXKPe47" target="_blank" rel="noopener">View on Google Maps <svg class="icon icon--xs"><use href="#i-arrow-right"></use></svg></a>
         </div>
 
-        <div class="footer-col" aria-labelledby="footerContact">
+        <div class="footer-col" role="group" aria-labelledby="footerContact">
           <h3 id="footerContact">Contact Us</h3>
           <ul class="footer-links footer-links--contact">
             <li><a href="tel:+919984056762"><svg class="icon icon--xs"><use href="#i-phone"></use></svg>+91&nbsp;9984056762</a></li>
@@ -800,7 +800,7 @@
           <p class="footer-handle">@shreevinayakvastralok</p>
         </div>
 
-        <div class="footer-col footer-col--newsletter" aria-labelledby="footerNewsletter">
+        <div class="footer-col footer-col--newsletter" role="group" aria-labelledby="footerNewsletter">
           <h3 id="footerNewsletter">Newsletter</h3>
           <p>Get the latest collections and offers.</p>
           <form class="newsletter-form" data-newsletter novalidate>
@@ -877,7 +877,7 @@
   <!-- ================= DRAWER ================= -->
   <div class="overlay-layer drawer-layer" data-drawer-layer hidden>
     <div class="overlay-layer__backdrop" data-close-drawer></div>
-    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer__head">
         <div>
           <p class="eyebrow" data-drawer-eyebrow>Your selection</p>
@@ -887,7 +887,7 @@
       </div>
       <div class="drawer__body" data-drawer-body></div>
       <div class="drawer__foot" data-drawer-foot></div>
-    </aside>
+    </div>
   </div>
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
