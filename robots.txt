@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akshaycoderg.github.io/shree-vinayak-vastralok/sitemap.xml
