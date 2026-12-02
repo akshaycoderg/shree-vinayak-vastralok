@@ -52,7 +52,7 @@ var CONFIG = {
 
 ## Content notes
 
-- Product prices display **Price on Request**. No prices, inventory or availability are invented.
+- Featured products show **sample MRP and discounted prices in INR**, marked as indicative on the page. These are placeholder numbers for layout only — replace `data-mrp`, `data-price` and the visible price markup in `index.html` with the store's real prices before launch. No inventory or availability is invented.
 - Testimonials are labelled **Sample review** and **Awaiting verification**. They are placeholders for layout only and are not presented as real customer reviews.
 - Store hours, address, phone number and social links were supplied by the business.
 

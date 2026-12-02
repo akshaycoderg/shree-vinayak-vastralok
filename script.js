@@ -164,6 +164,8 @@
         category: card.getAttribute("data-category"),
         image: card.getAttribute("data-image"),
         alt: card.getAttribute("data-alt"),
+        price: card.getAttribute("data-price"),
+        mrp: card.getAttribute("data-mrp"),
         el: card
       };
       productMap[product.id] = product;
@@ -196,6 +198,25 @@
     if (bagCount) {
       bagCount.textContent = String(bag.length);
       bagCount.hidden = bag.length === 0;
+    }
+
+    var wishButton = wishCount ? wishCount.closest("button") : null;
+    var bagButton = bagCount ? bagCount.closest("button") : null;
+    if (wishButton) {
+      wishButton.setAttribute(
+        "aria-label",
+        wishlist.length
+          ? "Open wishlist, " + wishlist.length + (wishlist.length === 1 ? " saved item" : " saved items")
+          : "Open wishlist"
+      );
+    }
+    if (bagButton) {
+      bagButton.setAttribute(
+        "aria-label",
+        bag.length
+          ? "Open enquiry bag, " + bag.length + (bag.length === 1 ? " item" : " items")
+          : "Open enquiry bag"
+      );
     }
 
     $$("[data-wishlist]").forEach(function (button) {
@@ -255,12 +276,14 @@
 
   function itemsMessage(list) {
     var names = list.map(function (id) {
-      return "• " + (productMap[id] ? productMap[id].name : id);
+      var product = productMap[id];
+      if (!product) return "• " + id;
+      return "• " + product.name + (product.price ? " — " + product.price : "");
     });
     return (
       "Hello Shree Vinayak Vastralok, I would like to enquire about these styles from your featured collection:\n" +
       names.join("\n") +
-      "\n\nPlease share prices and availability."
+      "\n\nPlease confirm the best price and availability."
     );
   }
 
@@ -306,7 +329,9 @@
           '<div class="drawer-item__info">' +
             '<span class="drawer-item__cat">' + escapeHtml(product.category) + "</span>" +
             '<span class="drawer-item__name">' + escapeHtml(product.name) + "</span>" +
-            '<span class="drawer-item__price">Price on Request</span>' +
+            '<span class="drawer-item__price">' + escapeHtml(product.price || "Price on Request") +
+              (product.mrp ? ' <del>' + escapeHtml(product.mrp) + "</del>" : "") +
+            "</span>" +
             '<button class="drawer-item__remove" type="button" data-remove-id="' + escapeHtml(id) + '" data-remove-type="' + currentDrawer + '">Remove</button>' +
           "</div>" +
         "</div>"
@@ -319,7 +344,7 @@
         (isWishlist ? "Enquire About Saved Styles" : "Send Enquiry on WhatsApp") +
       "</a>" +
       '<button class="btn btn--outline" type="button" data-drawer-browse>Continue Browsing</button>' +
-      '<p class="drawer-note">No online payment is taken. We will confirm prices and availability on WhatsApp.</p>';
+      '<p class="drawer-note">No online payment is taken. Prices are indicative and we will confirm the final price and availability on WhatsApp.</p>';
   }
 
   function openDrawer(type) {
